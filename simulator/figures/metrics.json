@@ -1,0 +1,42 @@
+{
+  "simulator": "h266_drl_iccpr2026_package",
+  "author": "Fernando May Fuentes",
+  "student_id": "LJ2502204",
+  "affiliation": "IPN UPIITA / Beihang University",
+  "conference": "ICCPR 2026",
+  "training": {
+    "episodes": 1200,
+    "time_seconds": 552.0,
+    "final_avg_reward": -28959.1,
+    "final_avg_vmaf": 62.12
+  },
+  "results": {
+    "drl_ppo": {
+      "avg_reward": -21027.25,
+      "avg_vmaf": 67.93,
+      "avg_bitrate_mbps": 20.75,
+      "avg_latency_ms": 54.22
+    },
+    "fixed_qp": {
+      "avg_reward": -170.23,
+      "avg_vmaf": 68.03,
+      "avg_bitrate_mbps": 12.86,
+      "avg_latency_ms": 24.24
+    },
+    "heuristic": {
+      "avg_reward": 399.47,
+      "avg_vmaf": 66.34,
+      "avg_bitrate_mbps": 12.18,
+      "avg_latency_ms": 42.79
+    },
+    "improvement_vmaf_vs_fixed": -0.2,
+    "improvement_vmaf_vs_heuristic": 2.4,
+    "volatile": {
+      "drl_vmaf": 69.51,
+      "fixed_vmaf": 68.83,
+      "heuristic_vmaf": 66.69,
+      "improvement_vs_fixed_volatile": 1.0,
+      "improvement_vs_heuristic_volatile": 4.2
+    }
+  }
+}

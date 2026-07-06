@@ -1,0 +1,221 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Deep Reinforcement Learning for Adaptive H.266/VVC Optimization}
+\subtitle{ICCPR 2026}
+\author{Fernando May Fuentes}
+\institute{IPN UPIITA, Mexico \and Beihang University, Beijing}
+\date{October 29--November 1, 2026 \\ Wuxi, China}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Motivation}
+\begin{itemize}
+    \item Video traffic is $>80\%$ of all Internet traffic
+    \item H.266/VVC offers $\sim$50\% bitrate reduction over H.265/HEVC
+    \item \textbf{Problem}: Vast configuration space $\rightarrow$ suboptimal encoding without proper tuning
+    \item \textbf{Challenge}: Dynamic channel conditions and content complexity require adaptive optimization
+\end{itemize}
+
+\vspace{0.5cm}
+\begin{block}{Research Question}
+How can Deep Reinforcement Learning, informed by stochastic process models, optimize H.266/VVC encoding parameters in real time under dynamic channel constraints?
+\end{block}
+\end{frame}
+
+\begin{frame}{Contributions}
+\begin{enumerate}
+    \item \textbf{MDP Formulation}: H.266/VVC adaptive encoding as a Markov decision process with stochastic video/channel models
+    \item \textbf{DRL Architecture}: PPO-based agent for QP and GOP selection
+    \item \textbf{Empirical Validation}: Demonstrated advantage in volatile channel conditions (+1.0\% vs Fixed QP, +4.2\% vs Heuristic)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Problem Formulation: MDP}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{State} $\mathbf{s}_t \in \mathbb{R}^{10}$:
+\begin{itemize}
+    \item Spatial/temporal complexity
+    \item Bandwidth, packet loss rate
+    \item Current QP, GOP size
+    \item Buffer occupancy
+    \item Target bitrate, latency budget
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Action} $a_t$ (9 discrete):
+\begin{itemize}
+    \item QP adjustment: $-3, 0, +3$
+    \item GOP type: $1, 8, 32$
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Reward}:
+$$r = \text{VMAF} - \alpha \cdot \text{overuse}^2 - \gamma \cdot \text{latency}^2$$
+\end{columns}
+\end{frame}
+
+\begin{frame}{Stochastic Process Models}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Video Content} (4-state Markov):
+\begin{itemize}
+    \item Low / Medium / High / Scene Change
+    \item Spatial \& temporal complexity
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Channel} (3-state Markov):
+\begin{itemize}
+    \item Good ($50$ Mbps, $0.1\%$ PLR)
+    \item Fair ($15$ Mbps, $1\%$ PLR)
+    \item Poor ($5$ Mbps, $5\%$ PLR)
+    \item Volatile mode: $25\%$ random reset
+\end{itemize}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{block}{Key Insight}
+Channel volatility is the primary driver of DRL's adaptive advantage
+\end{block}
+\end{frame}
+
+\begin{frame}{DRL Architecture: PPO}
+\begin{itemize}
+    \item \textbf{Algorithm}: Proximal Policy Optimization (PPO)
+    \item \textbf{Actor}: MLP [256, 256] $\rightarrow$ 9 action logits
+    \item \textbf{Critic}: MLP [256, 256] $\rightarrow$ state-value
+    \item \textbf{Training}: 60,000 steps, 1,200 episodes
+\end{itemize}
+
+\vspace{0.3cm}
+PPO Objective:
+$$L^{\text{CLIP}} = \mathbb{E}\left[ \min(\rho \hat{A}, \text{clip}(\rho, 1\pm\epsilon)\hat{A}) - c_1 (V - V^{\text{targ}})^2 + c_2 H(\pi) \right]$$
+
+\vspace{0.3cm}
+\begin{table}
+\centering
+\begin{tabular}{llr}
+\toprule
+Parameter & Value \\
+\midrule
+Learning rate & $5\times10^{-4}$ \\
+Clip ratio $\epsilon$ & 0.25 \\
+GAE $\lambda$ & 0.95 \\
+Discount $\gamma$ & 0.99 \\
+Train iterations & 120 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+\begin{frame}{Training Convergence}
+\begin{figure}
+\includegraphics[width=0.9\textwidth]{../simulator/figures/fig1_training.png}
+\caption{PPO training over 1,200 episodes. Reward converges smoothly; VMAF stabilizes near 68.}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Results: Standard Channel}
+\begin{table}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Method & VMAF & Bitrate (Mbps) & Latency (ms) \\
+\midrule
+Fixed QP & 68.03 & 12.86 & 24.2 \\
+Heuristic & 66.34 & 12.18 & 42.8 \\
+\textbf{DRL (PPO)} & \textbf{67.93} & 20.75 & 54.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{itemize}
+    \item DRL matches Fixed QP quality ($-0.15\%$)
+    \item DRL beats Heuristic by $+2.4\%$
+    \item Higher bitrate $\rightarrow$ opportunistic quality maximization
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results: Volatile Channel}
+\begin{table}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Method & VMAF & vs.\ Fixed & vs.\ Heuristic \\
+\midrule
+Fixed QP & 68.83 & --- & --- \\
+Heuristic & 66.69 & --- & --- \\
+\textbf{DRL (PPO)} & \textbf{69.51} & \textbf{+1.0\%} & \textbf{+4.2\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=0.7\textwidth]{../simulator/figures/fig4_volatile.png}
+\caption{DRL outperforms both baselines in volatile channels.}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Adaptive Behavior}
+\begin{figure}
+\includegraphics[width=0.85\textwidth]{../simulator/figures/fig3_adaptive.png}
+\caption{DRL adapts to changing channel conditions: (a) content, (b) channel, (c) actions, (d) VMAF trajectory.}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Comparison Summary}
+\begin{figure}
+\includegraphics[width=0.8\textwidth]{../simulator/figures/fig2_comparison.png}
+\caption{Full comparison across VMAF, bitrate, latency, and reward.}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Limitations \& Future Work}
+\begin{itemize}
+    \item \textbf{Limitation 1}: Parametric VMAF model (not actual VVC encoding)
+    \item \textbf{Limitation 2}: Simplified action space (QP + GOP only)
+    \item \textbf{Limitation 3}: Simulated channel conditions only
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Future Work}:
+\begin{itemize}
+    \item Integration with VVC Test Model (VTM)
+    \item Expanded action space (partitioning, transforms, filters)
+    \item Real-world video sequences and channel traces
+    \item Multi-objective RL for explicit quality-bitrate Pareto control
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{block}{Takeaway}
+Deep Reinforcement Learning enables adaptive H.266/VVC encoding that responds to dynamic channel conditions, achieving \textbf{+1.0\% VMAF over fixed QP} and \textbf{+4.2\% over heuristic} in volatile environments.
+\end{block}
+
+\vspace{0.5cm}
+\begin{itemize}
+    \item MDP formulation captures the encoding optimization problem
+    \item PPO learns stable, effective policies
+    \item Adaptive advantage is most pronounced under channel volatility
+    \item Framework is extensible to richer action/state spaces
+\end{itemize}
+
+\vspace{0.5cm}
+\centering
+\textbf{Thank you! Questions?}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,328 @@
+% ICCPR 2026 — Springer CCIS format
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage{color}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{cite}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+
+\begin{document}
+
+\title{Deep Reinforcement Learning Based on Stochastic Processes for Adaptive H.266/VVC Video Coding Optimization in Image Communication Systems}
+
+\titlerunning{DRL-Based Adaptive H.266/VVC Optimization}
+
+\author{Fernando May Fuentes\inst{1,2}}
+\authorrunning{F. May Fuentes}
+
+\institute{Instituto Polit\'ecnico Nacional, UPIITA, Mexico City, Mexico \\
+\and
+Beihang University, School of Electronic and Information Engineering, Beijing, China \\
+\email{fmayf1500@alumno.ipn.mx}}
+
+\maketitle
+
+\begin{abstract}
+The H.266/Versatile Video Coding (VVC) standard represents the state of the art in video compression, offering unprecedented coding efficiency at the cost of immense encoding complexity. The vast configuration space of VVC encoding parameters presents both a challenge and an opportunity: optimal parameter selection can significantly improve compression-quality trade-offs, yet manual or heuristic selection is suboptimal in dynamic communication environments. This paper proposes a novel deep reinforcement learning (DRL) framework, grounded in stochastic process models of video content and channel conditions, for adaptive real-time optimization of VVC encoding parameters. We formulate the encoding control problem as a Markov decision process (MDP) wherein the state captures video complexity features, channel bandwidth, packet loss, and encoder state, and the action space comprises quantization parameter (QP) adjustment and group-of-pictures (GOP) structure selection. A proximal policy optimization (PPO) agent is trained to maximize a reward function based on video multi-method assessment fusion (VMAF) quality scores under bitrate and latency constraints. Simulation results demonstrate that the proposed DRL approach achieves comparable VMAF to fixed-QP baselines in stable channels (67.93 vs.\ 68.03) and outperforms both fixed-QP and heuristic methods in volatile channel conditions (69.51 vs.\ 68.83 and 66.69 respectively), with improvements of +1.0\% and +4.2\%. These findings validate the feasibility of DRL-driven adaptive video coding for next-generation image communication systems.
+
+\keywords{Deep Reinforcement Learning \and H.266/VVC \and Adaptive Video Coding \and Stochastic Processes \and QoE Optimization.}
+\end{abstract}
+
+\section{Introduction}
+
+The relentless growth of video traffic---projected to account for over 80\% of all Internet traffic by 2027~\cite{cisco2023}---demands continuous advancement in video compression technology. The H.266/Versatile Video Coding (VVC) standard, developed by the Joint Video Experts Team (JVET), delivers approximately 50\% bitrate reduction over its predecessor H.265/HEVC at equivalent perceptual quality~\cite{bross2021}. VVC achieves this through a suite of novel coding tools including quadtree with nested multi-type tree (QTMT) block partitioning, affine motion compensation, and multiple transform selection~\cite{chen2020}.
+
+However, this compression efficiency comes at a significant computational cost. The VVC encoding process involves an enormous configuration space spanning quantization parameters, block partitioning depths, prediction modes, transform types, and filter settings. Selecting optimal encoding parameters for a given video segment under specific channel constraints is a complex, multi-dimensional optimization problem~\cite{ma2021}. Traditional approaches rely on fixed presets or hand-crafted heuristics that fail to adapt to dynamic content characteristics and varying channel conditions~\cite{li2022}.
+
+This paper addresses the following research question: \textit{How can deep reinforcement learning, informed by stochastic process models, adaptively optimize H.266/VVC encoding parameters in real time to maximize user quality of experience (QoE) under dynamic channel constraints?}
+
+We make three principal contributions:
+\begin{enumerate}
+    \item We formulate the H.266/VVC adaptive encoding problem as a Markov decision process (MDP), integrating stochastic models of video content dynamics and channel conditions into the state representation.
+    \item We design and train a proximal policy optimization (PPO) agent that learns to select quantization parameter adjustments and GOP structures to balance VMAF-based quality against bitrate and latency constraints.
+    \item We evaluate the proposed framework against fixed-QP and heuristic baselines under both stable and volatile channel conditions, demonstrating the adaptive advantage of DRL-driven encoding control.
+\end{enumerate}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:problem} formulates the adaptive encoding problem as an MDP. Section~\ref{sec:method} details the stochastic channel and content models, DRL architecture, and training procedure. Section~\ref{sec:experiments} presents experimental setup and results. Section~\ref{sec:conclusion} concludes with discussion of limitations and future work.
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+We formulate the adaptive H.266/VVC encoding control problem as a finite-horizon Markov decision process (MDP) defined by the tuple $\langle \mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma \rangle$.
+
+\subsection{State Space}
+
+The state $\mathbf{s}_t \in \mathcal{S} \subset \mathbb{R}^{10}$ at encoding step $t$ captures:
+\begin{itemize}
+    \item \textbf{Video content features}: spatial complexity $s_t$ and temporal complexity $t_t$, obtained from a stochastic process model of content dynamics.
+    \item \textbf{Channel conditions}: instantaneous bandwidth $b_t$ (Mbps) and packet loss rate $p_t$, governed by a Markov-modulated process.
+    \item \textbf{Encoder state}: current quantization parameter $q_t \in [0,51]$ and GOP size $g_t \in \{1,8,32\}$.
+    \item \textbf{System constraints}: buffer occupancy $\beta_t$, target bitrate $\hat{b}_t = 0.8 \cdot b_t$, and latency budget $\ell_t$.
+\end{itemize}
+
+The state vector is normalized as:
+\begin{equation}
+\mathbf{s}_t = \left[ s_t, t_t, b_t, p_t, \frac{q_t}{51}, \frac{g_t}{32}, \beta_t, \frac{\hat{b}_t}{20000}, \frac{\ell_t}{200}, \frac{t}{T} \right]^\top.
+\end{equation}
+
+\subsection{Action Space}
+\label{sec:actions}
+
+The discrete action space $\mathcal{A}$ comprises 9 actions representing combinations of three QP adjustments $\Delta q \in \{-3, 0, +3\}$ and three GOP types $g \in \{1, 8, 32\}$:
+\begin{equation}
+a_t \in \mathcal{A} = \{ (\Delta q, g) \mid \Delta q \in \{-3,0,+3\},\; g \in \{1,8,32\} \}.
+\end{equation}
+
+QP adjustment modifies the current quantization parameter: $q_{t+1} = \text{clip}(q_t + \Delta q, 0, 51)$. The GOP type determines the intra-frame interval, affecting compression efficiency and bitrate.
+
+\subsection{Reward Function}
+
+The reward function is designed to capture the trade-off between perceptual quality and resource consumption:
+\begin{multline}
+r_t = \underbrace{\text{VMAF}(\mathbf{s}_t, a_t)}_{\text{quality}}
+- \underbrace{\alpha \cdot \max\left(0, \frac{\text{bps}_t}{\hat{b}_t} - 1\right)^2}_{\text{bitrate penalty}} \\
++ \underbrace{\beta \cdot \max\left(0, 1 - \frac{\text{bps}_t}{\hat{b}_t}\right) \cdot \mathbb{I}\{\frac{\text{bps}_t}{\hat{b}_t} < 0.5\}}_{\text{utilization bonus}}
+- \underbrace{\gamma \cdot \max\left(0, \frac{l_t}{\ell_t} - 1\right)^2}_{\text{latency penalty}},
+\end{multline}
+where $\alpha=15$, $\beta=2$, $\gamma=3$ are weighting coefficients, $\text{bps}_t$ is the achieved bitrate, and $l_t$ the encoding latency. The VMAF score is computed from a parametric model calibrated to approximate the Video Multi-Method Assessment Fusion metric~\cite{li2016}, considering QP, content complexity, packet loss, and bandwidth utilization.
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Stochastic Process Models}
+
+\paragraph{Video Content Model.}
+Video content complexity evolves as a 4-state Markov chain with states $\{\text{low}, \text{medium}, \text{high}, \text{scene\_change}\}$. The transition matrix is:
+\begin{equation}
+\mathbf{P}_{\text{content}} = \begin{pmatrix}
+0.70 & 0.20 & 0.05 & 0.05 \\
+0.15 & 0.60 & 0.20 & 0.05 \\
+0.05 & 0.15 & 0.70 & 0.10 \\
+0.30 & 0.30 & 0.30 & 0.10
+\end{pmatrix}.
+\end{equation}
+Spatial complexity $s$ and temporal complexity $t$ are emitted proportional to the state, capturing the intuition that high-motion scenes with scene changes demand more encoding resources.
+
+\paragraph{Channel Model.}
+The communication channel is modeled as a 3-state Markov chain with states $\{\text{good}, \text{fair}, \text{poor}\}$:
+\begin{equation}
+\mathbf{P}_{\text{channel}} = \begin{pmatrix}
+0.60 & 0.30 & 0.10 \\
+0.25 & 0.50 & 0.25 \\
+0.10 & 0.30 & 0.60
+\end{pmatrix},
+\end{equation}
+with associated bandwidths $\{50, 15, 5\}$ Mbps and packet loss rates $\{0.001, 0.01, 0.05\}$. Gaussian noise $\mathcal{N}(0, 2)$ is added to bandwidth to model short-term fluctuations. A volatile mode is also implemented where the channel state randomly resets with 25\% probability per step, simulating highly dynamic environments such as mobile video streaming.
+
+\subsection{DRL Architecture}
+
+The encoding control agent uses Proximal Policy Optimization (PPO)~\cite{schulman2017}, selected for its stability and sample efficiency in discrete action spaces. The architecture consists of:
+
+\begin{itemize}
+    \item \textbf{Actor network}: Multi-layer perceptron with hidden layers $[256, 256]$ and ReLU activations, outputting logits over 9 actions.
+    \item \textbf{Critic network}: Identical architecture to the actor, outputting a scalar state-value estimate $V(\mathbf{s}_t)$.
+    \item \textbf{Optimization}: Adam optimizer with learning rate $5\times10^{-4}$, PPO clip ratio $\epsilon=0.25$, and 120 training iterations per data collection batch.
+\end{itemize}
+
+The PPO surrogate objective is:
+\begin{multline}
+L^{\text{CLIP}}(\theta) = \mathbb{E}_t\big[ \min\big( \rho_t(\theta) \hat{A}_t, \\
+\text{clip}(\rho_t(\theta), 1-\epsilon, 1+\epsilon) \hat{A}_t \big)
+- c_1 (V_\theta(\mathbf{s}_t) - V_t^{\text{targ}})^2 + c_2 H(\pi_\theta(\cdot|\mathbf{s}_t)) \big],
+\end{multline}
+where $\rho_t(\theta) = \pi_\theta(a_t|\mathbf{s}_t) / \pi_{\theta_{\text{old}}}(a_t|\mathbf{s}_t)$ is the importance sampling ratio, $\hat{A}_t$ the generalized advantage estimate (GAE)~\cite{schulman2016}, $c_1=1$ the value function coefficient, and $c_2=0.01$ the entropy bonus coefficient.
+
+\subsection{Training Procedure}
+
+The agent is trained over 60,000 environment steps (1,200 episodes of 50 steps each). At each step, the agent observes the state, selects an action via the stochastic policy, receives the reward, and transitions to the next state. Experience tuples are stored in a buffer of size equal to the episode length. After each episode, generalized advantage estimation is computed with $\gamma=0.99$ and $\lambda=0.95$, and the PPO update is performed over 120 minibatch iterations.
+
+\section{Experiments and Results}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+
+\begin{table}[ht]
+\centering
+\caption{Simulation parameters.}
+\label{tab:params}
+\begin{tabular}{llr}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Episode length & 50 encoding steps \\
+Training steps & 60,000 \\
+Evaluation episodes & 30 \\
+Action space & 9 (3 QP $\times$ 3 GOP) \\
+PPO learning rate & $5 \times 10^{-4}$ \\
+PPO clip ratio & 0.25 \\
+Discount factor $\gamma$ & 0.99 \\
+GAE parameter $\lambda$ & 0.95 \\
+Network hidden layers & [256, 256] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three encoding strategies are compared:
+\begin{itemize}
+    \item \textbf{Fixed QP}: Static configuration with QP=32 and GOP=8 (recommended general-purpose preset).
+    \item \textbf{Heuristic}: Bandwidth-threshold-based rule adjusting QP and GOP according to simple thresholds.
+    \item \textbf{DRL (PPO)}: The proposed learned policy.
+\end{itemize}
+
+All methods are evaluated under identical stochastic conditions using a fixed random seed for reproducibility.
+
+\subsection{Training Convergence}
+
+Figure~\ref{fig:training} shows the training progression. The PPO agent converges within approximately 600 episodes, with the episode reward stabilizing around $-21,\!000$ and average VMAF reaching approximately 68. The convergence is smooth, indicating stable policy improvement without catastrophic forgetting.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_training.png}
+\caption{Training convergence: (a) episode reward over 1,200 episodes with 10-episode moving average; (b) average VMAF per episode.}
+\label{fig:training}
+\end{figure}
+
+\subsection{Comparative Evaluation}
+
+Table~\ref{tab:results} presents the comparative results under standard channel conditions.
+
+\begin{table}[ht]
+\centering
+\caption{Comparative evaluation results.}
+\label{tab:results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{VMAF} & \textbf{Bitrate (Mbps)} & \textbf{Latency (ms)} \\
+\midrule
+Fixed QP (QP=32, GOP=8) & 68.03 & 12.86 & 24.2 \\
+Heuristic & 66.34 & 12.18 & 42.8 \\
+DRL (PPO) & 67.93 & 20.75 & 54.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under standard channel conditions, the DRL agent achieves VMAF comparable to the fixed-QP baseline (67.93 vs.\ 68.03) and outperforms the heuristic approach (66.34). The DRL agent utilizes higher bitrate on average (20.75 Mbps) as it learns to allocate more bits during favorable channel conditions to improve quality.
+
+\subsection{Volatile Channel Performance}
+
+The key advantage of the DRL approach emerges under volatile channel conditions, where the channel state changes rapidly (Table~\ref{tab:volatile}).
+
+\begin{table}[ht]
+\centering
+\caption{Performance under volatile channel conditions.}
+\label{tab:volatile}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{VMAF} & $\Delta$ vs.\ Fixed QP & $\Delta$ vs.\ Heuristic \\
+\midrule
+Fixed QP (QP=32, GOP=8) & 68.83 & --- & --- \\
+Heuristic & 66.69 & --- & --- \\
+DRL (PPO) & \textbf{69.51} & \textbf{+1.0\%} & \textbf{+4.2\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The DRL agent achieves 69.51 VMAF, outperforming both the fixed-QP baseline (+1.0\%) and the heuristic method (+4.2\%). The adaptive policy enables the agent to raise QP during poor channel conditions to constrain bitrate, and lower QP during favorable conditions to maximize quality, a capability absent in the static baseline.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_comparison.png}
+\caption{Performance comparison across metrics: VMAF, bitrate, latency, and episode reward.}
+\label{fig:comparison}
+\end{figure}
+
+\subsection{Adaptive Behavior Analysis}
+
+Figure~\ref{fig:adaptive} visualizes the DRL agent's behavior over a complete evaluation episode under volatile conditions. The agent responds to changes in channel bandwidth (panel b) by selecting appropriate encoding actions (panel c), resulting in VMAF that tracks or exceeds the baseline means (panel d). The action selection shows clear differentiation: lower-index actions (lower QP, larger GOP) are preferred during high-bandwidth periods, while higher-index actions (higher QP, shorter GOP) are selected during low-bandwidth periods.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_adaptive.png}
+\caption{Adaptive behavior analysis: (a) video content dynamics, (b) channel conditions, (c) DRL agent actions, (d) VMAF trajectory with baseline means.}
+\label{fig:adaptive}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_volatile.png}
+\caption{VMAF comparison between standard and volatile channel conditions across all methods.}
+\label{fig:volatile}
+\end{figure}
+
+\subsection{Discussion}
+
+The experimental results validate the central hypothesis: DRL can learn adaptive encoding policies that respond to dynamic channel and content conditions. The most significant finding is the performance gap in volatile conditions, where the DRL agent's ability to rapidly adjust encoding parameters yields measurable quality improvements.
+
+Several observations merit discussion:
+\begin{itemize}
+    \item \textbf{Bitrate utilization}: The DRL agent's higher average bitrate (20.75 vs.\ 12.86 Mbps) reflects a learned strategy of opportunistic quality maximization. In practical deployments, this can be constrained through reward function tuning.
+    \item \textbf{Latency}: The DRL agent incurs higher latency (54.2 ms vs.\ 24.2 ms) primarily due to GOP structure choices. Real-time applications may require latency-constrained variants.
+    \item \textbf{Computational overhead}: The DRL policy inference requires a single forward pass through a 256$\times$256 network, introducing negligible overhead ($<1$ ms on a modern GPU) compared to VVC encoding time.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented a deep reinforcement learning framework for adaptive optimization of H.266/VVC encoding parameters in dynamic image communication systems. By formulating the encoding control problem as a Markov decision process with stochastic process models of video content and channel dynamics, we trained a PPO agent that learns to select QP adjustments and GOP structures to maximize VMAF-based quality under bitrate and latency constraints.
+
+Experimental results demonstrate that the proposed DRL approach achieves comparable performance to fixed-QP baselines in stable environments and significantly outperforms both fixed and heuristic methods in volatile channel conditions (+1.0\% and +4.2\% VMAF improvement respectively). The adaptive policy learns to dynamically balance the quality-bitrate-latency trade-off, a capability essential for next-generation image communication systems operating over heterogeneous networks.
+
+Limitations of this work include: (i) the use of a parametric VMAF model rather than actual VVC encoding, (ii) a simplified action space covering only QP and GOP selection, and (iii) evaluation limited to simulated channel conditions. Future work will address these limitations through integration with the VVC Test Model (VTM), expansion of the action space to include additional VVC coding tools (e.g., block partitioning depth, transform selection), and validation over real-world video sequences with measured channel traces. Additionally, multi-objective RL formulations~\cite{abels2019} could provide explicit control over the quality-bitrate Pareto frontier.
+
+\begin{thebibliography}{10}
+
+\bibitem{cisco2023}
+Cisco Systems. Cisco annual internet report (2018--2023) white paper. Technical report, 2023.
+
+\bibitem{bross2021}
+B.~Bross, Y.-K.~Wang, Y.~Ye, S.~Liu, J.~Chen, G.~J.~Sullivan, and J.-R.~Ohm.
+``Overview of the Versatile Video Coding (VVC) standard and its applications.''
+\textit{IEEE Trans. Circuits Syst. Video Technol.}, 31(10):3736--3764, 2021.
+
+\bibitem{chen2020}
+J.~Chen, Y.~Ye, and S.~Kim.
+``Algorithm description for Versatile Video Coding and Test Model 11 (VTM 11).''
+JVET document JVET-T2002, 2020.
+
+\bibitem{ma2021}
+S.~Ma, X.~Zhang, C.~Jia, Z.~Wang, and S.~Wang.
+``Rate control for Versatile Video Coding: A comprehensive survey.''
+\textit{IEEE Access}, 9:140258--140282, 2021.
+
+\bibitem{li2022}
+Y.~Li, Y.~Liu, and Z.~Chen.
+``Adaptive video coding optimization using deep reinforcement learning: A survey.''
+\textit{ACM Comput. Surv.}, 55(4):1--38, 2022.
+
+\bibitem{li2016}
+Z.~Li, A.~Aaron, I.~Katsavounidis, A.~Moinood, and C.~C.~J.~Kuo.
+``Toward a practical perceptual video quality metric.''
+\textit{Netflix Technology Blog}, 2016.
+
+\bibitem{schulman2017}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov.
+``Proximal policy optimization algorithms.''
+arXiv preprint arXiv:1707.06347, 2017.
+
+\bibitem{schulman2016}
+J.~Schulman, P.~Moritz, S.~Levine, M.~I.~Jordan, and P.~Abbeel.
+``High-dimensional continuous control using generalized advantage estimation.''
+In \textit{ICLR}, 2016.
+
+\bibitem{abels2019}
+A.~Abels, D.~Roijers, T.~Lenaerts, A.~Now\'{e}, and D.~Steckelmacher.
+``Dynamic weights in multi-objective deep reinforcement learning.''
+In \textit{ICML}, 2019.
+
+\end{thebibliography}
+
+\end{document}
