@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.13)  6 JUL 2026 13:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.13)  6 JUL 2026 14:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -634,10 +634,6 @@ gures/fig4_volatile.png>] [10] (main.aux)
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 55003F502125AD77325BE84F7983BE7B;776.
  ) 
@@ -678,7 +674,7 @@ AYF/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:
 cm/cmsy7.pfb><C:/Users/FMAYF/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
 msfonts/cm/cmsy9.pfb><C:/Users/FMAYF/AppData/Local/Programs/MiKTeX/fonts/type1/
 public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (10 pages, 1135264 bytes).
+Output written on main.pdf (10 pages, 1135287 bytes).
 PDF statistics:
  684 PDF objects out of 1000 (max. 8388607)
  58 named destinations out of 1000 (max. 500000)
