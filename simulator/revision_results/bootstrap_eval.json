@@ -1,0 +1,150 @@
+{
+  "stable": {
+    "n_eval_seeds": 5,
+    "n_episodes": 30,
+    "drl_vmaf_mean": 68.9157892167968,
+    "drl_vmaf_std": 5.321361193713991,
+    "fixed_vmaf_mean": 67.95664735706566,
+    "fixed_vmaf_std": 4.075365457863721,
+    "heur_vmaf_mean": 66.87439379273788,
+    "heur_vmaf_std": 7.185621195691596,
+    "drl_bitrate_mean": 21.751555003540084,
+    "drl_latency_mean": 59.58774710748141,
+    "improvement_vs_fixed_pct": 1.411402558886549,
+    "improvement_vs_heur_pct": 3.0525815761197994,
+    "mannwhitney_drl_vs_fixed": {
+      "stat": 12844.0,
+      "p": 0.016955247578663714
+    },
+    "mannwhitney_drl_vs_heur": {
+      "stat": 12924.0,
+      "p": 0.012952808911236067
+    },
+    "cohen_d_vs_fixed": 0.20169676998509434,
+    "wilcoxon_drl_vs_fixed": {
+      "stat": 4619.0,
+      "p": 0.05024692434576087
+    },
+    "per_seed": [
+      {
+        "eval_seed": 7000,
+        "drl_vmaf": 67.0147532991845,
+        "fixed_vmaf": 66.77718205880946,
+        "heur_vmaf": 64.81978855367247,
+        "drl_reward": -19048.036699209795,
+        "drl_bitrate": 21.317350074092623,
+        "drl_latency": 55.48524948806819
+      },
+      {
+        "eval_seed": 7007,
+        "drl_vmaf": 70.18608821578275,
+        "fixed_vmaf": 68.22067066039675,
+        "heur_vmaf": 69.1719478944372,
+        "drl_reward": -27298.943605557924,
+        "drl_bitrate": 21.656448938658034,
+        "drl_latency": 62.33602684009941
+      },
+      {
+        "eval_seed": 7014,
+        "drl_vmaf": 70.08477918922902,
+        "fixed_vmaf": 67.94748671140138,
+        "heur_vmaf": 66.07390376003133,
+        "drl_reward": -17969.117215085404,
+        "drl_bitrate": 21.449014408652562,
+        "drl_latency": 59.851379968607496
+      },
+      {
+        "eval_seed": 7021,
+        "drl_vmaf": 70.03889032632428,
+        "fixed_vmaf": 68.85540370161493,
+        "heur_vmaf": 67.66410201676902,
+        "drl_reward": -25764.27286529564,
+        "drl_bitrate": 21.3527182374105,
+        "drl_latency": 61.08067546739992
+      },
+      {
+        "eval_seed": 7028,
+        "drl_vmaf": 67.25443505346338,
+        "fixed_vmaf": 67.98249365310586,
+        "heur_vmaf": 66.64222673877936,
+        "drl_reward": -26514.714168001978,
+        "drl_bitrate": 22.982243358886695,
+        "drl_latency": 59.185403773232046
+      }
+    ]
+  },
+  "volatile": {
+    "n_eval_seeds": 5,
+    "n_episodes": 30,
+    "drl_vmaf_mean": 69.1783389046177,
+    "drl_vmaf_std": 4.0941113409109775,
+    "fixed_vmaf_mean": 67.88578900887136,
+    "fixed_vmaf_std": 3.8714579793981576,
+    "heur_vmaf_mean": 66.9634561309865,
+    "heur_vmaf_std": 6.633950173759117,
+    "drl_bitrate_mean": 22.486559294830293,
+    "drl_latency_mean": 60.16508899277075,
+    "improvement_vs_fixed_pct": 1.9040065890335844,
+    "improvement_vs_heur_pct": 3.307599251297147,
+    "mannwhitney_drl_vs_fixed": {
+      "stat": 13181.0,
+      "p": 0.0050890269247391125
+    },
+    "mannwhitney_drl_vs_heur": {
+      "stat": 13208.0,
+      "p": 0.004584860431164972
+    },
+    "cohen_d_vs_fixed": 0.3233243418771111,
+    "wilcoxon_drl_vs_fixed": {
+      "stat": 4165.0,
+      "p": 0.00495925332098929
+    },
+    "per_seed": [
+      {
+        "eval_seed": 7000,
+        "drl_vmaf": 68.13530221853856,
+        "fixed_vmaf": 66.82114453866468,
+        "heur_vmaf": 66.64428959990366,
+        "drl_reward": -24574.9540484103,
+        "drl_bitrate": 22.336545914740825,
+        "drl_latency": 61.817401884098274
+      },
+      {
+        "eval_seed": 7007,
+        "drl_vmaf": 69.19915071346813,
+        "fixed_vmaf": 67.58699712896225,
+        "heur_vmaf": 68.51713958602214,
+        "drl_reward": -19472.24067735429,
+        "drl_bitrate": 21.798884689312246,
+        "drl_latency": 61.02700718947233
+      },
+      {
+        "eval_seed": 7014,
+        "drl_vmaf": 69.82726010883266,
+        "fixed_vmaf": 68.21587937956151,
+        "heur_vmaf": 64.84142334647068,
+        "drl_reward": -24990.87885882667,
+        "drl_bitrate": 23.62900730456899,
+        "drl_latency": 59.14634530592368
+      },
+      {
+        "eval_seed": 7021,
+        "drl_vmaf": 70.3906033414432,
+        "fixed_vmaf": 69.24082101379632,
+        "heur_vmaf": 68.07983122022742,
+        "drl_reward": -21047.326089443555,
+        "drl_bitrate": 21.904733335181017,
+        "drl_latency": 61.23231084769988
+      },
+      {
+        "eval_seed": 7028,
+        "drl_vmaf": 68.33937814080593,
+        "fixed_vmaf": 67.56410298337201,
+        "heur_vmaf": 66.73459690230852,
+        "drl_reward": -32814.51387331409,
+        "drl_bitrate": 22.763625230348403,
+        "drl_latency": 57.60237973665952
+      }
+    ]
+  }
+}

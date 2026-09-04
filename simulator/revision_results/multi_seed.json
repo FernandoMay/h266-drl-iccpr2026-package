@@ -1,0 +1,164 @@
+{
+  "rows": [
+    {
+      "seed": 0,
+      "regime": "stable",
+      "base_seed": 1000,
+      "drl_vmaf": 57.91093564916866,
+      "fixed_vmaf": 67.40432444021444,
+      "heur_vmaf": 66.91046327721749,
+      "drl_reward": -6383.310760996812,
+      "fixed_reward": -926.9392235465268,
+      "heur_reward": -1580.4388508601767,
+      "drl_bitrate": 11.950812287446146,
+      "fixed_bitrate": 12.789652550857834,
+      "heur_bitrate": 13.21106878201875,
+      "drl_latency": 26.22663743801329,
+      "fixed_latency": 24.248552178372183,
+      "heur_latency": 43.92798478130212
+    },
+    {
+      "seed": 0,
+      "regime": "volatile",
+      "base_seed": 1000,
+      "drl_vmaf": 56.698719100400794,
+      "fixed_vmaf": 67.76005856154575,
+      "heur_vmaf": 66.57059555604474,
+      "drl_reward": -2613.17949476317,
+      "fixed_reward": -903.1526567469158,
+      "heur_reward": -2498.56607387355,
+      "drl_bitrate": 10.616627869596254,
+      "fixed_bitrate": 12.789652550857834,
+      "heur_bitrate": 13.125469648548531,
+      "drl_latency": 25.131813994881643,
+      "fixed_latency": 24.230480868244882,
+      "heur_latency": 46.35075812976896
+    },
+    {
+      "seed": 1,
+      "regime": "stable",
+      "base_seed": 1100,
+      "drl_vmaf": 63.840491602968115,
+      "fixed_vmaf": 67.83305287142188,
+      "heur_vmaf": 66.31044759054794,
+      "drl_reward": -7420.481326884357,
+      "fixed_reward": -1005.3449825074094,
+      "heur_reward": -1193.7055064276794,
+      "drl_bitrate": 12.350181245999872,
+      "fixed_bitrate": 12.787474733281996,
+      "heur_bitrate": 12.917004012513864,
+      "drl_latency": 41.77980128703213,
+      "fixed_latency": 24.275658994595034,
+      "heur_latency": 46.366777057141746
+    },
+    {
+      "seed": 1,
+      "regime": "volatile",
+      "base_seed": 1100,
+      "drl_vmaf": 64.80519012405117,
+      "fixed_vmaf": 68.13723016172112,
+      "heur_vmaf": 66.15757917296176,
+      "drl_reward": -9552.719331459562,
+      "fixed_reward": -885.168927784649,
+      "heur_reward": -1116.1591215908493,
+      "drl_bitrate": 14.158552511087377,
+      "fixed_bitrate": 12.787474733281996,
+      "heur_bitrate": 12.461821116264298,
+      "drl_latency": 47.107753862931254,
+      "fixed_latency": 24.26666568371958,
+      "heur_latency": 46.68363235238019
+    },
+    {
+      "seed": 2,
+      "regime": "stable",
+      "base_seed": 1200,
+      "drl_vmaf": 60.31892750046113,
+      "fixed_vmaf": 67.65722586323261,
+      "heur_vmaf": 64.4388534494664,
+      "drl_reward": -3465.521765549845,
+      "fixed_reward": -425.43322567589007,
+      "heur_reward": 1033.8242978049423,
+      "drl_bitrate": 13.266922601777587,
+      "fixed_bitrate": 12.649033529407369,
+      "heur_bitrate": 10.83602743547872,
+      "drl_latency": 31.479357366731406,
+      "fixed_latency": 24.25635771315366,
+      "heur_latency": 42.0450365824079
+    },
+    {
+      "seed": 2,
+      "regime": "volatile",
+      "base_seed": 1200,
+      "drl_vmaf": 61.26904670991601,
+      "fixed_vmaf": 67.82003692501617,
+      "heur_vmaf": 65.08559061568737,
+      "drl_reward": -8530.760599821213,
+      "fixed_reward": -335.1933208751149,
+      "heur_reward": 895.047151183336,
+      "drl_bitrate": 15.487926690390111,
+      "fixed_bitrate": 12.649033529407369,
+      "heur_bitrate": 11.145420962616738,
+      "drl_latency": 32.04525344119564,
+      "fixed_latency": 24.233756228669595,
+      "heur_latency": 42.855871460087286
+    }
+  ],
+  "summary": {
+    "stable": {
+      "n_seeds": 3,
+      "n_episodes": 30,
+      "regime": "stable",
+      "drl_vmaf_mean": 60.690118250865964,
+      "drl_vmaf_std": 2.434918942141501,
+      "fixed_vmaf_mean": 67.63153439162298,
+      "fixed_vmaf_std": 0.1759679056277042,
+      "heur_vmaf_mean": 65.88658810574394,
+      "heur_vmaf_std": 1.0526019926204089,
+      "drl_bitrate_mean": 12.522638711741202,
+      "drl_latency_mean": 33.161932030592276,
+      "improvement_vs_fixed_pct": -10.263579265498366,
+      "improvement_vs_heur_pct": -7.886991881470565,
+      "mannwhitney_drl_vs_fixed": {
+        "stat": 1317.0,
+        "p": 0.9999999999999973
+      },
+      "mannwhitney_drl_vs_heur": {
+        "stat": 2337.0,
+        "p": 0.9999995262056122
+      },
+      "cohen_d_vs_fixed": -1.4193640216666452,
+      "wilcoxon_drl_vs_fixed": {
+        "stat": 334.0,
+        "p": 5.402009806014059e-12
+      }
+    },
+    "volatile": {
+      "n_seeds": 3,
+      "n_episodes": 30,
+      "regime": "volatile",
+      "drl_vmaf_mean": 60.92431864478933,
+      "drl_vmaf_std": 3.3184179155620996,
+      "fixed_vmaf_mean": 67.90577521609434,
+      "fixed_vmaf_std": 0.16548493367971104,
+      "heur_vmaf_mean": 65.93792178156463,
+      "heur_vmaf_std": 0.6258311515725823,
+      "drl_bitrate_mean": 13.421035690357913,
+      "drl_latency_mean": 34.76160709966951,
+      "improvement_vs_fixed_pct": -10.281093985140657,
+      "improvement_vs_heur_pct": -7.603520100897436,
+      "mannwhitney_drl_vs_fixed": {
+        "stat": 1243.0,
+        "p": 0.9999999999999996
+      },
+      "mannwhitney_drl_vs_heur": {
+        "stat": 2223.0,
+        "p": 0.9999999144939239
+      },
+      "cohen_d_vs_fixed": -1.4666041977394533,
+      "wilcoxon_drl_vs_fixed": {
+        "stat": 410.0,
+        "p": 4.434242928127038e-11
+      }
+    }
+  }
+}

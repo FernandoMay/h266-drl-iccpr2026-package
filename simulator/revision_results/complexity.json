@@ -1,0 +1,9 @@
+{
+  "actor_parameters": 70921,
+  "critic_parameters": 68865,
+  "total_parameters": 139786,
+  "actor_flops": 140800,
+  "critic_flops": 136704,
+  "inference_ms_cpu": 0.6241085999645293,
+  "inference_per_second": 1602.2852433964765
+}

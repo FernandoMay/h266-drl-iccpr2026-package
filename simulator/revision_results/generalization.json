@@ -1,0 +1,32 @@
+{
+  "in_distribution": {
+    "drl_vmaf": 67.04850208789725,
+    "fixed_vmaf": 67.75329482622837,
+    "heur_vmaf": 65.92322234032001,
+    "drl_bitrate": 29.695680476300915
+  },
+  "volatile_channel": {
+    "drl_vmaf": 68.54063947919369,
+    "fixed_vmaf": 67.88024351630699,
+    "heur_vmaf": 65.06837753004274,
+    "drl_bitrate": 31.63370456842436
+  },
+  "low_bandwidth": {
+    "drl_vmaf": 69.31350006029848,
+    "fixed_vmaf": 66.76725978281499,
+    "heur_vmaf": 66.25233230137106,
+    "drl_bitrate": 32.63260152991314
+  },
+  "high_plr": {
+    "drl_vmaf": 67.51546770536453,
+    "fixed_vmaf": 67.23454152205554,
+    "heur_vmaf": 64.3737672245916,
+    "drl_bitrate": 29.69467787126902
+  },
+  "frequent_scene_changes": {
+    "drl_vmaf": 69.49617553087988,
+    "fixed_vmaf": 66.4140881773274,
+    "heur_vmaf": 65.80249525920304,
+    "drl_bitrate": 30.351677155337907
+  }
+}

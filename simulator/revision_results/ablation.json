@@ -1,0 +1,58 @@
+{
+  "full": {
+    "drl_vmaf": 60.517746647108154,
+    "drl_reward": -1766.3486654306564,
+    "drl_bitrate": 11.440236137644007,
+    "drl_latency": 32.678830272549504,
+    "vmaf_delta_vs_full": 0.0
+  },
+  "no_content_state": {
+    "drl_vmaf": 60.61044297572768,
+    "drl_reward": -1871.6624221635882,
+    "drl_bitrate": 11.613116781133694,
+    "drl_latency": 32.9732052725495,
+    "vmaf_delta_vs_full": 0.09269632861952459
+  },
+  "no_channel_state": {
+    "drl_vmaf": 55.42237233365354,
+    "drl_reward": 1560.4197920109702,
+    "drl_bitrate": 5.551560558178913,
+    "drl_latency": 25.764413605882833,
+    "vmaf_delta_vs_full": -5.095374313454613
+  },
+  "no_encoder_state": {
+    "drl_vmaf": 60.793815571260104,
+    "drl_reward": -2041.753268914916,
+    "drl_bitrate": 11.722129808331719,
+    "drl_latency": 32.98062193921617,
+    "vmaf_delta_vs_full": 0.27606892415195006
+  },
+  "no_vmaf_signal": {
+    "drl_vmaf": 60.47272847339628,
+    "drl_reward": -1683.3972178513582,
+    "drl_bitrate": 11.37080812361372,
+    "drl_latency": 32.39636708842941,
+    "vmaf_delta_vs_full": -0.045018173711874
+  },
+  "no_bitrate_penalty": {
+    "drl_vmaf": 67.58324535731587,
+    "drl_reward": -15516.264849284997,
+    "drl_bitrate": 22.23318987050597,
+    "drl_latency": 51.443413605882846,
+    "vmaf_delta_vs_full": 7.06549871020772
+  },
+  "no_utilization_bonus": {
+    "drl_vmaf": 60.50436126601717,
+    "drl_reward": -1739.4810643381484,
+    "drl_bitrate": 11.419127385525115,
+    "drl_latency": 32.519892772549504,
+    "vmaf_delta_vs_full": -0.013385381090984083
+  },
+  "no_latency_penalty": {
+    "drl_vmaf": 60.52549877512907,
+    "drl_reward": -1757.8422172642697,
+    "drl_bitrate": 11.429802777970528,
+    "drl_latency": 32.684288605882834,
+    "vmaf_delta_vs_full": 0.007752128020918292
+  }
+}

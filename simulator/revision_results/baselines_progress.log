@@ -1,0 +1,19 @@
+START 14:59:28
+import ok
+DQN 6000 steps in 86.2s
+DQN 6000 (repeat) in 89.2s
+rand 15eps: -14772.3 in 0.2s
+rand done 0.19063305854797363
+dqn train 100.33000636100769
+dqn eval 0.7274618148803711 vmaf=51.545
+ppo train 27.816296815872192
+ppo eval 1.9492201805114746 vmaf=57.284
+ALL DONE
+START 15:56:19
+RUN2 16:36:58
+imported
+env class ok
+env3131 created
+env3132 created 0.00010967254638671875
+reset ok, done starts False
+loop ended steps=50 r=-98.87690189236399

@@ -1,0 +1,50 @@
+{
+  "rates": {
+    "22": {
+      "vmaf": 98.5278,
+      "fps": 209.79,
+      "bitrate_kbps": 419.988,
+      "bytes": 104997,
+      "qp": 22
+    },
+    "27": {
+      "vmaf": 97.4373,
+      "fps": 204.78,
+      "bitrate_kbps": 208.88,
+      "bytes": 52220,
+      "qp": 27
+    },
+    "32": {
+      "vmaf": 94.9263,
+      "fps": 193.55,
+      "bitrate_kbps": 87.108,
+      "bytes": 21777,
+      "qp": 32
+    },
+    "37": {
+      "vmaf": 90.5747,
+      "fps": 256.41,
+      "bitrate_kbps": 43.76,
+      "bytes": 10940,
+      "qp": 37
+    },
+    "42": {
+      "vmaf": 81.4682,
+      "fps": 238.1,
+      "bitrate_kbps": 26.9,
+      "bytes": 6725,
+      "qp": 42
+    },
+    "47": {
+      "vmaf": 71.0483,
+      "fps": 239.04,
+      "bitrate_kbps": 18.832,
+      "bytes": 4708,
+      "qp": 47
+    }
+  },
+  "quick": {
+    "duration": 2.0,
+    "source": "src_complex.mp4"
+  }
+}

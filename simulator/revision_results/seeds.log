@@ -1,0 +1,16 @@
+======================================================================
+H.266/VVC DRL — ICCPR 2026 revision experiments (WX0010)
+Stage: seeds
+======================================================================
+
+[1/5] Multi-seed statistical analysis
+[multi-seed] seed=0  stable: DRL=57.911 Fixed=67.404 | volatile: DRL=56.699 Fixed=67.760
+[multi-seed] seed=1  stable: DRL=63.840 Fixed=67.833 | volatile: DRL=64.805 Fixed=68.137
+[multi-seed] seed=2  stable: DRL=60.319 Fixed=67.657 | volatile: DRL=61.269 Fixed=67.820
+[multi-seed] stable summary: DRL=60.690±2.43 Fixed=67.632±0.18 Heur=65.887  p(vs fixed)=1 p(vs heur)=1
+[multi-seed] volatile summary: DRL=60.924±3.32 Fixed=67.906±0.17 Heur=65.938  p(vs fixed)=1 p(vs heur)=1
+[multi-seed] summary saved -> revision_results/multi_seed.json
+
+======================================================================
+All revision experiments complete. Results in revision_results
+======================================================================
