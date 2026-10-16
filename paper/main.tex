@@ -10,7 +10,7 @@
 \usepackage{hyperref}
 \usepackage{color}
 \usepackage{subcaption}
-\usepackage{multirow}
+% \usepackage{multirow} % removed: unused in this paper, absent from TeX Live basic
 \usepackage{cite}
 \renewcommand\UrlFont{\color{blue}\rmfamily}
 \urlstyle{rm}
@@ -150,6 +150,8 @@ The agent is trained over 60,000 environment steps (1,200 episodes of 50 steps e
 
 \subsection{Experimental Setup}
 
+Simulation parameters are summarized in Table~\ref{tab:params}.
+
 \begin{table}[ht]
 \centering
 \caption{Simulation parameters.}
@@ -210,7 +212,7 @@ DRL (PPO) & 67.93 & 20.75 & 54.2 \\
 \end{tabular}
 \end{table}
 
-Under standard channel conditions, the DRL agent achieves VMAF comparable to the fixed-QP baseline (67.93 vs.\ 68.03) and outperforms the heuristic approach (66.34). The DRL agent utilizes higher bitrate on average (20.75 Mbps) as it learns to allocate more bits during favorable channel conditions to improve quality.
+Under standard channel conditions, the DRL agent achieves VMAF comparable to the fixed-QP baseline (67.93 vs.\ 68.03) and outperforms the heuristic approach (66.34). The DRL agent utilizes higher bitrate on average (20.75 Mbps) as it learns to allocate more bits during favorable channel conditions to improve quality. Figure~\ref{fig:comparison} summarizes the comparison across VMAF, bitrate, latency, and episode reward.
 
 \subsection{Volatile Channel Performance}
 
@@ -231,7 +233,7 @@ DRL (PPO) & \textbf{69.51} & \textbf{+1.0\%} & \textbf{+4.2\%} \\
 \end{tabular}
 \end{table}
 
-The DRL agent achieves 69.51 VMAF, outperforming both the fixed-QP baseline (+1.0\%) and the heuristic method (+4.2\%). The adaptive policy enables the agent to raise QP during poor channel conditions to constrain bitrate, and lower QP during favorable conditions to maximize quality, a capability absent in the static baseline.
+The DRL agent achieves 69.51 VMAF, outperforming both the fixed-QP baseline (+1.0\%) and the heuristic method (+4.2\%). The adaptive policy enables the agent to raise QP during poor channel conditions to constrain bitrate, and lower QP during favorable conditions to maximize quality, a capability absent in the static baseline. Figure~\ref{fig:volatile} contrasts VMAF under standard versus volatile channel conditions across all methods.
 
 \begin{figure}[ht]
 \centering
